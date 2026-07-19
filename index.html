@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gearaboo Daily Product Dashboard</title>
+<style>
+  body{font-family: Arial, sans-serif; margin:0;padding:20px;background:#f5f7fa;}
+  h1{color:#333; margin-bottom:20px;}
+  .card{background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.1);padding:15px;margin-bottom:15px;border-radius:5px;}
+  .card h2{margin:0 0 10px; font-size:1.2em;}
+  .card p{margin:2px 0;font-size:0.95em;}
+  .score{float:right;color:#555;}
+</style>
+</head>
+<body>
+<h1>Gearaboo Daily Product Dashboard</h1>
+<div id="cards"></div>
+<script>
+async function load(){
+  try{
+    const res=await fetch('data.json');
+    const data=await res.json();
+    const container=document.getElementById('cards');
+    data.candidates.forEach(c=>{
+      const d=document.createElement('div');
+      d.className='card';
+      d.innerHTML=`<h2>${c.name}<span class='score'>Score: ${c.score}</span></h2>
+                   <p>Category: ${c.category}</p>
+                   <p>Problem: ${c.problem}</p>`;
+      container.appendChild(d);
+    });
+  }catch(e){ console.error(e); }
+}
+load();
+</script>
+</body>
+</html>
